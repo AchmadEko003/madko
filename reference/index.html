@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VELA — satu akun untuk semuanya</title>
+    <meta
+      name="description"
+      content="VELA merangkai surat, berkas, kalender, rapat, dan asisten dalam satu akun. Satu kali masuk, satu langganan."
+    />
+    <meta name="theme-color" content="#2669F7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,520;0,9..144,640;1,9..144,520&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="auth.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#isi">Lewati ke isi</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="#isi">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          VELA
+        </a>
+        <nav class="nav-links" aria-label="Utama">
+          <a href="#produk">Produk</a>
+          <a href="#ekosistem">Ekosistem</a>
+          <a href="#harga">Harga</a>
+          <a href="#faq">Tanya</a>
+        </nav>
+        <div class="bar-actions">
+          <a class="btn btn-ghost press" id="open-masuk" href="login.html">Masuk</a>
+          <a class="btn btn-ink press" id="start-account" href="register.html">Mulai gratis</a>
+          <span class="who" id="who" hidden></span>
+          <button class="btn btn-ghost press" type="button" id="logout" hidden>Keluar</button>
+          <button class="menu-btn press" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" id="menu-btn">
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="menu-panel" id="menu" inert>
+        <a href="#produk">Produk</a>
+        <a href="produk.html">Detail produk</a>
+        <a href="#ekosistem">Ekosistem</a>
+        <a href="#harga">Harga</a>
+        <a href="#rakit">Rakit konstelasi</a>
+        <a href="#faq">Tanya</a>
+        <a href="login.html" id="menu-masuk">Masuk</a>
+        <a href="register.html" id="menu-daftar">Daftar</a>
+        <button type="button" id="menu-logout" hidden>Keluar</button>
+      </div>
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+
+    <main id="isi">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker rise"><b></b> Ekosistem dalam satu akun</p>
+            <h1 class="display rise d1">Semua alat, <em>satu akun.</em></h1>
+            <p class="lede rise d2">
+              Vela merangkai surat, berkas, kalender, kata sandi, koneksi, dan rapat menjadi satu akun.
+              Satu kali masuk. Satu langganan. Bukan sepuluh alat yang tidak saling kenal.
+            </p>
+            <div class="hero-actions rise d3">
+              <a class="btn btn-ink press" href="register.html">Mulai gratis</a>
+              <a class="btn btn-ghost press" href="#produk">Lihat produk</a>
+            </div>
+            <ul class="promises rise d4">
+              <li><i class="dot dot-cyan"></i> Satu akun</li>
+              <li><i class="dot dot-blue"></i> Satu langganan</li>
+              <li><i class="dot dot-violet"></i> Pindah perangkat, lanjut kerja</li>
+            </ul>
+          </div>
+          <div class="swatch-col rise d2">
+            <div class="swatch" role="group" aria-label="Harmoni warna analogous">
+              <button class="band band-cyan band-in" type="button" data-jump="Komunikasi">26D1F7</button>
+              <button class="band band-blue band-in" type="button" data-jump="Simpan">2669F7</button>
+              <button class="band band-violet band-in" type="button" data-jump="Akses">4C26F7</button>
+            </div>
+            <p class="swatch-note">Pilih pita warna untuk membuka kelompok produk.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="produk">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 class="display">Sepuluh alat, satu konstelasi.</h2>
+            <p>Setiap produk berdiri sendiri, lalu saling menyapa lewat akun yang sama. <a href="produk.html">Baca detailnya</a>.</p>
+          </div>
+          <div class="filters" role="toolbar" aria-label="Kelompok produk">
+            <button class="chip press" type="button" data-filter="Semua" aria-pressed="true">Semua</button>
+            <button class="chip press" type="button" data-filter="Komunikasi" aria-pressed="false">Komunikasi</button>
+            <button class="chip press" type="button" data-filter="Simpan" aria-pressed="false">Simpan</button>
+            <button class="chip press" type="button" data-filter="Akses" aria-pressed="false">Akses</button>
+            <button class="chip press" type="button" data-filter="Cerdas" aria-pressed="false">Cerdas</button>
+          </div>
+          <div class="explorer">
+            <div class="product-list" role="tablist" aria-label="Produk Vela" id="product-list">
+              <button class="product is-active" type="button" role="tab" aria-selected="true" data-product="mail" data-group="Komunikasi">
+                <span class="ico band-cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span><strong>Vela Mail</strong><small>Kotak masuk yang rapi.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="calendar" data-group="Komunikasi">
+                <span class="ico band-cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                <span><strong>Vela Calendar</strong><small>Jadwal yang nyambung ke rapat.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="meet" data-group="Komunikasi">
+                <span class="ico band-cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg></span>
+                <span><strong>Vela Meet</strong><small>Rapat langsung dari kalender.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="drive" data-group="Simpan">
+                <span class="ico band-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 17V8l6-3 6 3v9"/></svg></span>
+                <span><strong>Vela Drive</strong><small>Berkas di satu tempat.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="docs" data-group="Simpan">
+                <span class="ico band-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+                <span><strong>Vela Docs</strong><small>Tulis bersama, satu akun.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="sheets" data-group="Simpan">
+                <span class="ico band-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></span>
+                <span><strong>Vela Sheets</strong><small>Angka yang nempel di dokumen.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="keys" data-group="Akses">
+                <span class="ico band-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><path d="M11 12l9-7 2 2-3 1-1 3-2 1"/></svg></span>
+                <span><strong>Vela Keys</strong><small>Kata sandi terisi sendiri.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="lock" data-group="Akses">
+                <span class="ico band-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                <span><strong>Vela Lock</strong><small>Kode masuk ikut pindah perangkat.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="tunnel" data-group="Akses">
+                <span class="ico band-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <span><strong>Vela Tunnel</strong><small>Satu sakelar untuk koneksi.</small></span>
+              </button>
+              <button class="product" type="button" role="tab" aria-selected="false" data-product="mind" data-group="Cerdas">
+                <span class="ico band-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.6 4.8L18 9.5l-4.4 1.6L12 16l-1.6-4.9L6 9.5l4.4-1.7zM18 14l.7 2 2 .8-2 .7-.7 2-.7-2-2-.7 2-.8z"/></svg></span>
+                <span><strong>Vela Mind</strong><small>Asisten yang sudah kenal berkasmu.</small></span>
+              </button>
+            </div>
+
+            <div class="stage">
+              <div class="stage-top">
+                <i class="dot-cyan" style="background: var(--cyan)"></i>
+                <i style="background: var(--blue)"></i>
+                <i style="background: var(--violet)"></i>
+                <span id="stage-label">Vela Mail</span>
+                <a class="detail-link" id="detail-link" href="produk.html#mail">Detail</a>
+              </div>
+              <div class="stage-body">
+                <article class="mock is-on" data-mock="mail">
+                  <h3 class="display">Surat, lengkap dengan lampirannya.</h3>
+                  <p class="quiet">Kotak masuk untuk pesan harian. Lampiran datang dari Drive, tanpa keluar akun.</p>
+                  <div class="mail-row"><span class="avatar hot">N</span><span><b>Nara</b><br /><span>Kontrak studio, lampiran di Drive</span></span><span>09.12</span></div>
+                  <div class="mail-row"><span class="avatar">K</span><span><b>Calendar</b><br /><span>Meet jam 14.00 sudah masuk jadwal</span></span><span>08.40</span></div>
+                  <div class="mail-row"><span class="avatar">V</span><span><b>Keys</b><br /><span>Situs ini minta kata sandi baru</span></span><span>Kemarin</span></div>
+                </article>
+                <article class="mock" data-mock="calendar">
+                  <h3 class="display">Minggu yang sudah tersusun.</h3>
+                  <p class="quiet">Undangan dari Mail langsung jadi jadwal. Meet tahu jamnya karena satu akun.</p>
+                  <div class="week" aria-hidden="true">
+                    <span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
+                    <b>14</b><b>15</b><b class="mark">16</b><b>17</b><b class="on">18</b><b>19</b><b>20</b>
+                  </div>
+                </article>
+                <article class="mock" data-mock="meet">
+                  <h3 class="display">Rapat yang tamunya cukup buka tautan.</h3>
+                  <p class="quiet">Panggilan untuk tim dan keluarga. Tidak perlu aplikasi baru hanya untuk ikut.</p>
+                  <div class="meet-grid">
+                    <div class="tile"><span class="avatar hot">K</span></div>
+                    <div class="tile"><span class="avatar" style="background: var(--violet); color: var(--snow)">N</span></div>
+                  </div>
+                  <div class="controls"><span class="pill">Mikrofon</span><span class="pill">Kamera</span><span class="pill end">Akhiri</span></div>
+                </article>
+                <article class="mock" data-mock="drive">
+                  <h3 class="display">Berkas di satu tempat.</h3>
+                  <p class="quiet">Surat, dokumen, dan foto studio mengambil berkas dari sini. Tautan berbagi bisa diatur kapan berakhir.</p>
+                  <div class="files">
+                    <div class="file"><i></i><b>Kontrak</b><span>3 berkas</span></div>
+                    <div class="file"><i></i><b>Foto studio</b><span>128 item</span></div>
+                    <div class="file"><i></i><b>Pajak</b><span>Siap dibagikan</span></div>
+                    <div class="file"><i></i><b>Bersama Nara</b><span>Folder keluarga</span></div>
+                  </div>
+                </article>
+                <article class="mock" data-mock="docs">
+                  <h3 class="display">Draf yang ditulis bareng.</h3>
+                  <p class="quiet">Kolaborasi waktu nyata. Anggaran tetap duduk di Sheets, di akun yang sama.</p>
+                  <div class="doc">
+                    <strong class="display" style="font-size: 1.6rem">Catatan kemitraan</strong>
+                    <p>Ruang ini untuk anggota. Anggaran duduk di Sheets, bukan di salinan terpisah.</p>
+                  </div>
+                </article>
+                <article class="mock" data-mock="sheets">
+                  <h3 class="display">Angka yang nempel di dokumen.</h3>
+                  <p class="quiet">Spreadsheet untuk keuangan dan daftar. Satu lembar bisa dibagikan tanpa mengirim seluruh berkas.</p>
+                  <table class="sheet">
+                    <thead><tr><th></th><th>Q1</th><th>Q2</th><th>Q3</th></tr></thead>
+                    <tbody>
+                      <tr><td>Pendapatan</td><td>120</td><td>136</td><td>141</td></tr>
+                      <tr><td>Biaya</td><td>48</td><td>51</td><td>47</td></tr>
+                      <tr><td>Sisa</td><td>72</td><td>85</td><td>94</td></tr>
+                    </tbody>
+                  </table>
+                </article>
+                <article class="mock" data-mock="keys">
+                  <h3 class="display">Tidak perlu mengingat satu per satu.</h3>
+                  <p class="quiet">Terisi sendiri di setiap perangkat yang sudah masuk. Satu daftar untuk semua situs.</p>
+                  <div class="rows">
+                    <div class="row"><b>studio.vela</b><span>tersimpan</span></div>
+                    <div class="row"><b>bank.lokal</b><span>dipakai di 2 tempat</span></div>
+                  </div>
+                </article>
+                <article class="mock" data-mock="lock">
+                  <h3 class="display">Kode masuk yang ikut ganti ponsel.</h3>
+                  <p class="quiet" style="text-align: center">studio.vela · kode masuk</p>
+                  <p class="code">481 229</p>
+                  <p class="quiet" style="text-align: center">Berganti dalam 18 detik. Cadangan ikut akun.</p>
+                </article>
+                <article class="mock" data-mock="tunnel">
+                  <h3 class="display">Satu sakelar untuk seluruh akun.</h3>
+                  <p class="quiet">Nyalakan sekali, Mail sampai Meet ikut. Pilih lokasi sesuai kerja.</p>
+                  <div class="tunnel"><span><span class="quiet" style="color: #d5e0ec">Status</span><br /><b>Tersambung</b></span><span class="tag">Hidup</span></div>
+                  <div class="rows">
+                    <div class="row"><b>Singapura</b><span>18 ms</span></div>
+                    <div class="row"><b>Jakarta</b><span>siaga</span></div>
+                  </div>
+                </article>
+                <article class="mock" data-mock="mind">
+                  <h3 class="display">Asisten yang merangkum dari berkasmu.</h3>
+                  <p class="quiet">Tunjuk Docs atau utas Mail, lalu minta ringkasannya. Bisa dimatikan per akun.</p>
+                  <div class="bubble them">Ringkas catatan kemitraan, tiga butir saja.</div>
+                  <div class="bubble me">Ruang lingkup, jadwal September, anggaran di Sheets.</div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ekosistem">
+        <div class="wrap split reveal">
+          <div class="block">
+            <h2 class="display">Mengapa satu ekosistem.</h2>
+            <p class="quiet">Sepuluh aplikasi terpisah berarti sepuluh kali masuk. Vela menjadikan akun, alat, dan langganan sebagai satu benda.</p>
+            <div class="compare" style="margin-top: 1.2rem">
+              <article class="card">
+                <h3>Terpisah</h3>
+                <ul>
+                  <li>Sepuluh kali masuk</li>
+                  <li>Sepuluh tagihan</li>
+                  <li>Berkas tidak kenal surat</li>
+                  <li>Pindah alat berarti mulai lagi</li>
+                </ul>
+              </article>
+              <article class="card good">
+                <h3>Vela</h3>
+                <ul>
+                  <li>Satu akun</li>
+                  <li>Satu langganan</li>
+                  <li>Mail, Drive, Meet saling tahu</li>
+                  <li>Lanjut di perangkat lain</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <span class="sat a">Mail</span>
+            <span class="sat b">Keys</span>
+            <span class="core"><i></i><i></i><i></i></span>
+            <span class="sat c">Drive</span>
+            <span class="sat d">Meet</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="rakit">
+        <div class="wrap builder reveal">
+          <div>
+            <div class="section-head">
+              <h2 class="display">Rakit konstelasimu.</h2>
+              <p>Pilih aplikasi yang ingin kamu mulai. Ini simulasi di browser — tidak dikirim ke server, dan belum menjadi akun sungguhan.</p>
+            </div>
+            <div class="picks" id="picks">
+              <button class="pick press" type="button" data-pick="mail" aria-pressed="true">Mail</button>
+              <button class="pick press" type="button" data-pick="calendar" aria-pressed="false">Calendar</button>
+              <button class="pick press" type="button" data-pick="meet" aria-pressed="false">Meet</button>
+              <button class="pick press" type="button" data-pick="drive" aria-pressed="true">Drive</button>
+              <button class="pick press" type="button" data-pick="docs" aria-pressed="false">Docs</button>
+              <button class="pick press" type="button" data-pick="sheets" aria-pressed="false">Sheets</button>
+              <button class="pick press" type="button" data-pick="keys" aria-pressed="true">Keys</button>
+              <button class="pick press" type="button" data-pick="lock" aria-pressed="false">Lock</button>
+              <button class="pick press" type="button" data-pick="tunnel" aria-pressed="false">Tunnel</button>
+              <button class="pick press" type="button" data-pick="mind" aria-pressed="false">Mind</button>
+            </div>
+          </div>
+          <aside class="account" aria-live="polite">
+            <h3 class="display">Akun Vela</h3>
+            <p class="quiet" id="pick-count">3 aplikasi dalam satu akun</p>
+            <div id="picked-list">
+              <div class="pick-row on" data-row="mail"><div><div class="pick-line"><i class="swatch-mini band-cyan"></i> Vela Mail</div></div></div>
+              <div class="pick-row" data-row="calendar"><div><div class="pick-line"><i class="swatch-mini band-cyan"></i> Vela Calendar</div></div></div>
+              <div class="pick-row" data-row="meet"><div><div class="pick-line"><i class="swatch-mini band-cyan"></i> Vela Meet</div></div></div>
+              <div class="pick-row on" data-row="drive"><div><div class="pick-line"><i class="swatch-mini band-blue"></i> Vela Drive</div></div></div>
+              <div class="pick-row" data-row="docs"><div><div class="pick-line"><i class="swatch-mini band-blue"></i> Vela Docs</div></div></div>
+              <div class="pick-row" data-row="sheets"><div><div class="pick-line"><i class="swatch-mini band-blue"></i> Vela Sheets</div></div></div>
+              <div class="pick-row on" data-row="keys"><div><div class="pick-line"><i class="swatch-mini band-violet"></i> Vela Keys</div></div></div>
+              <div class="pick-row" data-row="lock"><div><div class="pick-line"><i class="swatch-mini band-violet"></i> Vela Lock</div></div></div>
+              <div class="pick-row" data-row="tunnel"><div><div class="pick-line"><i class="swatch-mini band-violet"></i> Vela Tunnel</div></div></div>
+              <div class="pick-row" data-row="mind"><div><div class="pick-line"><i class="swatch-mini band-blue"></i> Vela Mind</div></div></div>
+            </div>
+            <p class="quiet" id="empty-note" hidden>Pilih minimal satu aplikasi.</p>
+            <p class="quiet">Tersimpan hanya di perangkat ini.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="prinsip">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 class="display">Lebih mudah karena satu tempat.</h2>
+            <p>Yang berikut cara pakainya. Bukan janji teknis yang belum bisa kami pegang.</p>
+          </div>
+          <div class="principles reveal">
+            <article class="principle">
+              <h3>Satu kali masuk</h3>
+              <p>Surat, berkas, jadwal, dan rapat terbuka dari akun yang sama. Tidak perlu mengingat sepuluh pintu.</p>
+            </article>
+            <article class="principle">
+              <h3>Alat yang saling kenal</h3>
+              <p>Lampiran Mail ada di Drive. Jadwal Meet ada di Calendar. Anggaran Docs menunjuk ke Sheets.</p>
+            </article>
+            <article class="principle">
+              <h3>Mulai dari yang kamu butuh</h3>
+              <p>Tidak wajib memakai semuanya. Pilih beberapa aplikasi, sisanya bisa menyusul tanpa akun baru.</p>
+            </article>
+            <article class="principle">
+              <h3>Pindah perangkat, lanjut kerja</h3>
+              <p>Mail, Keys, dan Lock mengikuti akun. Ganti ponsel tidak berarti menyusun ulang semuanya.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="harga">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 class="display">Harga yang satu, seperti akunnya.</h2>
+            <p>Tahunan setara dua bulan gratis. Angka ini peta harga, belum tagihan sungguhan.</p>
+          </div>
+          <div class="bill-wrap">
+            <div class="bill" role="radiogroup" aria-label="Siklus tagihan" id="bill">
+              <span class="thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-cycle="month" aria-checked="false">Bulanan</button>
+              <button type="button" role="radio" data-cycle="year" aria-checked="true">Tahunan</button>
+            </div>
+          </div>
+          <div class="plans">
+            <article class="plan tone-snow">
+              <header>
+                <h3>Awal</h3>
+                <p class="blurb">Cukup untuk mulai dari surat dan kalender.</p>
+                <p class="amount" data-month="Rp0" data-year="Rp0">Rp0</p>
+                <p class="note" data-month="Selamanya" data-year="Selamanya">Selamanya</p>
+              </header>
+              <ul>
+                <li>Mail dan Calendar</li>
+                <li>Drive 1 GB</li>
+                <li>Keys untuk 2 entri</li>
+                <li>Cukup untuk sehari-hari</li>
+              </ul>
+              <a class="btn btn-ghost press" href="register.html">Pakai Awal</a>
+            </article>
+            <article class="plan tone-blue">
+              <header>
+                <h3>Plus</h3>
+                <p class="blurb">Seluruh konstelasi, untuk satu orang.</p>
+                <p class="amount" data-month="Rp79.000" data-year="Rp65.833">Rp65.833</p>
+                <p class="note" data-month="per bulan" data-year="per bulan, ditagih Rp790.000">per bulan, ditagih Rp790.000</p>
+              </header>
+              <ul>
+                <li>Semua aplikasi personal</li>
+                <li>Drive 500 GB</li>
+                <li>Tunnel tanpa kuota harian</li>
+                <li>Keys tanpa batas</li>
+              </ul>
+              <a class="btn btn-cyan press" href="register.html">Pilih Plus</a>
+            </article>
+            <article class="plan tone-violet">
+              <header>
+                <h3>Keluarga</h3>
+                <p class="blurb">Enam orang, satu langganan, cara pakai yang sama.</p>
+                <p class="amount" data-month="Rp149.000" data-year="Rp124.167">Rp124.167</p>
+                <p class="note" data-month="per bulan" data-year="per bulan, ditagih Rp1.490.000">per bulan, ditagih Rp1.490.000</p>
+              </header>
+              <ul>
+                <li>6 akun</li>
+                <li>Drive 3 TB</li>
+                <li>Folder keluarga</li>
+                <li>Mind bisa dimatikan per akun</li>
+              </ul>
+              <a class="btn btn-cyan press" href="register.html">Pilih Keluarga</a>
+            </article>
+            <article class="plan tone-ink">
+              <header>
+                <h3>Bisnis</h3>
+                <p class="blurb">Satu alat untuk seluruh tim, bukan sepuluh langganan.</p>
+                <p class="amount" data-month="Rp249.000" data-year="Rp207.500">Rp207.500</p>
+                <p class="note" data-month="per pengguna / bulan" data-year="per pengguna / bulan">per pengguna / bulan</p>
+              </header>
+              <ul>
+                <li>Ruang admin</li>
+                <li>Riwayat berbagi</li>
+                <li>Drive tim</li>
+                <li>Kebijakan akses</li>
+              </ul>
+              <button class="btn btn-cyan press" type="button" id="open-bisnis">Bicara dengan kami</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 class="display">Yang sering ditanya.</h2>
+          </div>
+          <div class="faq">
+            <div class="faq-item">
+              <button type="button" aria-expanded="true" aria-controls="a1" id="q1">Apakah paket Awal benar-benar gratis? <i class="chev" aria-hidden="true"></i></button>
+              <div class="acc open" id="a1" role="region" aria-labelledby="q1"><div><p>Ya. Mail, Calendar, Drive 1 GB, dan dua entri Keys tetap gratis. Tidak perlu kartu kredit untuk mulai.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" aria-controls="a2" id="q2">Apa bedanya dengan banyak aplikasi terpisah? <i class="chev" aria-hidden="true"></i></button>
+              <div class="acc" id="a2" role="region" aria-labelledby="q2"><div><p>Satu akun dan satu langganan. Lampiran Mail datang dari Drive. Calendar tahu jadwal Meet. Keys mengisi sisanya.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" aria-controls="a3" id="q3">Apakah layanan ini sudah hidup? <i class="chev" aria-hidden="true"></i></button>
+              <div class="acc" id="a3" role="region" aria-labelledby="q3"><div><p>Ini peta produk untuk ekosistem yang sedang dirancang. Pilihan di bagian Rakit hanya tersimpan di browser kamu.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" aria-controls="a4" id="q4">Bisakah tim memakai Vela? <i class="chev" aria-hidden="true"></i></button>
+              <div class="acc" id="a4" role="region" aria-labelledby="q4"><div><p>Paket Bisnis dirancang untuk admin, riwayat berbagi, dan aturan siapa boleh apa. Cocok untuk studio yang ingin satu alat untuk tim.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" aria-controls="a5" id="q5">Bagaimana pindah dari layanan lama? <i class="chev" aria-hidden="true"></i></button>
+              <div class="acc" id="a5" role="region" aria-labelledby="q5"><div><p>Rencananya surat lewat IMAP, berkas lewat unggahan, kata sandi lewat berkas CSV yang umum. Impor itu ada di peta, belum bisa dijalankan di halaman ini.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closer">
+        <div class="wrap closer-card reveal">
+          <div>
+            <div class="bands-h" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h2 class="display" style="margin-top: 1rem">Semua alat, satu tempat.</h2>
+            <p class="quiet">Mulai dari tiga aplikasi. Sisanya bisa menyusul tanpa akun baru.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-ink press" href="#rakit">Rakit konstelasi</a>
+            <a class="btn btn-ghost press" href="#produk">Jelajahi produk</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot-grid">
+        <div>
+          <h2>VELA</h2>
+          <p>Satu palet. Satu akun. Harmoni analogous dari cyan, cobalt, dan violet.</p>
+        </div>
+        <div>
+          <a href="#produk">Produk</a><br />
+          <a href="#ekosistem">Ekosistem</a><br />
+          <a href="#harga">Harga</a><br />
+          <a href="#prinsip">Prinsip</a>
+        </div>
+      </div>
+      <div class="wrap legal">© 2026 Vela. Halaman konsep — simulasi berjalan di perangkatmu.</div>
+    </footer>
+
+    <dialog class="masuk" id="masuk">
+      <h2 class="display">Akun sungguhan menyusul.</h2>
+      <p id="masuk-copy">Halaman ini peta ekosistem Vela. Masuk akan hidup saat layanan diluncurkan. Sementara itu, rakit konstelasi yang ingin kamu mulai.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink press" href="register.html" id="masuk-go">Daftar</a>
+        <button class="btn btn-ghost press" type="button" id="masuk-close">Tutup</button>
+      </div>
+    </dialog>
+  </body>
+</html>

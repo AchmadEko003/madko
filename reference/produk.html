@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail produk — VELA</title>
+    <meta name="description" content="Penjelasan tiap produk Vela: Mail, Calendar, Meet, Drive, Docs, Sheets, Keys, Lock, Tunnel, dan Mind." />
+    <meta name="theme-color" content="#2669F7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,520;1,9..144,520&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#isi">Lewati ke isi</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          VELA
+        </a>
+        <nav class="nav-links" aria-label="Utama">
+          <a href="index.html#produk">Produk</a>
+          <a href="index.html#harga">Harga</a>
+          <a href="index.html#faq">Tanya</a>
+        </nav>
+        <div class="bar-actions">
+          <a class="btn btn-ghost press" id="open-masuk" href="login.html">Masuk</a>
+          <a class="btn btn-ink press" id="start-account" href="register.html">Mulai gratis</a>
+          <span class="who" id="who" hidden></span>
+          <button class="btn btn-ghost press" type="button" id="logout" hidden>Keluar</button>
+          <button class="menu-btn press" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" id="menu-btn">
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="menu-panel" id="menu" inert>
+        <a href="index.html">Beranda</a>
+        <a href="index.html#harga">Harga</a>
+        <a href="login.html" id="menu-masuk">Masuk</a>
+        <a href="register.html" id="menu-daftar">Daftar</a>
+        <button type="button" id="menu-logout" hidden>Keluar</button>
+      </div>
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+
+    <main id="isi">
+      <section class="detail-intro">
+        <div class="wrap">
+          <p class="kicker"><b></b> Sepuluh produk</p>
+          <h1 class="display">Apa yang dikerjakan masing-masing.</h1>
+          <p class="lede">Semua hidup di satu akun. Surat, berkas, jadwal, dan rapat tidak perlu aplikasi terpisah.</p>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <nav class="jump" aria-label="Langsung ke produk">
+          <a class="chip" href="#mail">Mail</a>
+          <a class="chip" href="#calendar">Calendar</a>
+          <a class="chip" href="#meet">Meet</a>
+          <a class="chip" href="#drive">Drive</a>
+          <a class="chip" href="#docs">Docs</a>
+          <a class="chip" href="#sheets">Sheets</a>
+          <a class="chip" href="#keys">Keys</a>
+          <a class="chip" href="#lock">Lock</a>
+          <a class="chip" href="#tunnel">Tunnel</a>
+          <a class="chip" href="#mind">Mind</a>
+        </nav>
+
+        <article class="product-detail" id="mail">
+          <div>
+            <p class="kicker"><b></b> Komunikasi</p>
+            <h2 class="display">Vela Mail</h2>
+            <p class="quiet">Kotak masuk untuk surat harian. Lampiran, undangan, dan kata sandi nempel di aplikasi lain tanpa kamu pindah-pindah.</p>
+            <ul class="facts">
+              <li>Alamat @vela untuk satu akun, plus alias yang bisa dimatikan.</li>
+              <li>Lampiran terbuka di Drive, bukan di tautan pihak ketiga.</li>
+              <li>Undangan Calendar masuk langsung ke jadwal.</li>
+              <li>Filter sederhana: orang, belum dibaca, berbintang.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Surat tahu berkas dan jadwal karena semuanya satu akun.</p>
+            <div class="rel">
+              <a href="#drive">Drive</a>
+              <a href="#calendar">Calendar</a>
+              <a href="#keys">Keys</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail" id="calendar">
+          <div>
+            <p class="kicker"><b></b> Komunikasi</p>
+            <h2 class="display">Vela Calendar</h2>
+            <p class="quiet">Jadwal pribadi dan tim di tempat yang sama. Tamu hanya melihat slot yang kamu buka.</p>
+            <ul class="facts">
+              <li>Kalender terpisah: pribadi, kerja, keluarga.</li>
+              <li>Slot kosong bisa dibagikan tanpa membuka isi acara.</li>
+              <li>Tautan Meet menempel di acara, bukan di aplikasi lain.</li>
+              <li>Pengingat muncul di perangkat yang sudah masuk.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Acara dari Mail langsung jadi blok waktu.</p>
+            <div class="rel">
+              <a href="#mail">Mail</a>
+              <a href="#meet">Meet</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail" id="meet">
+          <div>
+            <p class="kicker"><b></b> Komunikasi</p>
+            <h2 class="display">Vela Meet</h2>
+            <p class="quiet">Panggilan untuk tim dan keluarga. Tamu cukup buka tautan, tanpa mendaftar aplikasi baru.</p>
+            <ul class="facts">
+              <li>Ruang untuk dua orang sampai satu tim.</li>
+              <li>Tamu tidak perlu akun terpisah.</li>
+              <li>Catatan rapat bisa disimpan ke Docs, atas permintaan.</li>
+              <li>Mikrofon dan kamera mati saat masuk.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Jamnya sudah tertulis di Calendar.</p>
+            <div class="rel">
+              <a href="#calendar">Calendar</a>
+              <a href="#docs">Docs</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-blue" id="drive">
+          <div>
+            <p class="kicker"><b></b> Simpan</p>
+            <h2 class="display">Vela Drive</h2>
+            <p class="quiet">Berkas di satu tempat, lalu dipanggil dari Mail dan Docs tanpa diunggah ulang.</p>
+            <ul class="facts">
+              <li>Folder pribadi, bersama, dan keluarga.</li>
+              <li>Tautan berbagi bisa diatur kapan berakhir.</li>
+              <li>Versi lama tetap ada sampai kamu menghapusnya.</li>
+              <li>Lampiran Mail dan gambar Docs tinggal di sini.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Satu tempat untuk berkas yang disebut dari surat dan dokumen.</p>
+            <div class="rel">
+              <a href="#mail">Mail</a>
+              <a href="#docs">Docs</a>
+              <a href="#sheets">Sheets</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-blue" id="docs">
+          <div>
+            <p class="kicker"><b></b> Simpan</p>
+            <h2 class="display">Vela Docs</h2>
+            <p class="quiet">Tulis bersama di akun yang sama, tanpa menyalin naskah ke aplikasi lain.</p>
+            <ul class="facts">
+              <li>Kursor waktu nyata untuk anggota akun.</li>
+              <li>Komentar tinggal di dokumen, bukan di chat terpisah.</li>
+              <li>Sisipkan tabel dari Sheets dan berkas dari Drive.</li>
+              <li>Riwayat suntingan bisa dikembalikan.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Mind bisa merangkum draf yang kamu tunjuk.</p>
+            <div class="rel">
+              <a href="#drive">Drive</a>
+              <a href="#sheets">Sheets</a>
+              <a href="#mind">Mind</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-blue" id="sheets">
+          <div>
+            <p class="kicker"><b></b> Simpan</p>
+            <h2 class="display">Vela Sheets</h2>
+            <p class="quiet">Angka untuk keuangan, daftar, dan rencana. Docs bisa menunjuk ke sel, bukan menyalin tabel.</p>
+            <ul class="facts">
+              <li>Atur per lembar siapa yang boleh mengedit.</li>
+              <li>Rumus dasar dan impor dari berkas Drive.</li>
+              <li>Bagikan satu rentang, sisanya tetap di tempat.</li>
+              <li>Anggaran di Docs menunjuk ke sel, bukan salinan.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Dokumen dan asisten mengambil angka dari sini, jika diizinkan.</p>
+            <div class="rel">
+              <a href="#docs">Docs</a>
+              <a href="#drive">Drive</a>
+              <a href="#mind">Mind</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-violet" id="keys">
+          <div>
+            <p class="kicker"><b></b> Akses</p>
+            <h2 class="display">Vela Keys</h2>
+            <p class="quiet">Satu daftar kata sandi yang ikut akun. Terisi sendiri di perangkat yang sudah masuk.</p>
+            <ul class="facts">
+              <li>Entri untuk situs, aplikasi, dan catatan.</li>
+              <li>Tidak perlu mengingat satu per satu.</li>
+              <li>Ikut saat kamu ganti perangkat.</li>
+              <li>Pembuat sandi kalau kamu tidak ingin mengarang sendiri.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Mail bisa menandai situs yang minta sandi baru.</p>
+            <div class="rel">
+              <a href="#lock">Lock</a>
+              <a href="#mail">Mail</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-violet" id="lock">
+          <div>
+            <p class="kicker"><b></b> Akses</p>
+            <h2 class="display">Vela Lock</h2>
+            <p class="quiet">Kode masuk yang ikut akun, jadi ganti ponsel tidak berarti mulai dari nol.</p>
+            <ul class="facts">
+              <li>Kode berganti tiap 30 detik.</li>
+              <li>Pulihkan lewat akun, bukan lewat SMS.</li>
+              <li>Bisa dipasangkan dari Keys saat menambah situs.</li>
+              <li>Perangkat baru tinggal disetujui dari perangkat yang sudah masuk.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Keys menyimpan situs, Lock menyimpan kode keduanya.</p>
+            <div class="rel">
+              <a href="#keys">Keys</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-violet" id="tunnel">
+          <div>
+            <p class="kicker"><b></b> Akses</p>
+            <h2 class="display">Vela Tunnel</h2>
+            <p class="quiet">Satu sakelar koneksi untuk seluruh akun. Nyalakan sekali, Mail sampai Meet ikut.</p>
+            <ul class="facts">
+              <li>Hidup untuk semua aplikasi Vela, atau hanya peramban.</li>
+              <li>Pilih lokasi simpul sesuai kerja.</li>
+              <li>Satu tombol, tidak perlu diatur per aplikasi.</li>
+              <li>Mati sendiri di jaringan yang kamu tandai rumah.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Sakelar yang sama dipakai Mail, Drive, dan Meet.</p>
+            <div class="rel">
+              <a href="#mail">Mail</a>
+              <a href="#drive">Drive</a>
+              <a href="#meet">Meet</a>
+            </div>
+          </aside>
+        </article>
+
+        <article class="product-detail tone-blue" id="mind">
+          <div>
+            <p class="kicker"><b></b> Cerdas</p>
+            <h2 class="display">Vela Mind</h2>
+            <p class="quiet">Asisten di dalam akun. Tunjuk Docs atau surat, lalu minta ringkasannya.</p>
+            <ul class="facts">
+              <li>Ringkas Docs atau utas Mail yang kamu tunjuk.</li>
+              <li>Tidak perlu menyalin teks ke aplikasi lain.</li>
+              <li>Bisa dimatikan per produk atau per akun.</li>
+              <li>Jawaban menyebut berkas di dalam akun.</li>
+            </ul>
+          </div>
+          <aside class="side-card">
+            <h3>Nyambung ke</h3>
+            <p>Hanya merangkum yang kamu buka untuknya.</p>
+            <div class="rel">
+              <a href="#docs">Docs</a>
+              <a href="#mail">Mail</a>
+              <a href="#sheets">Sheets</a>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap legal">VELA · satu akun, semua alat di satu tempat.</div>
+    </footer>
+
+    <script>
+      (function () {
+        var header = document.querySelector(".site-header");
+        var menuBtn = document.getElementById("menu-btn");
+        var menu = document.getElementById("menu");
+
+        function onScroll() {
+          header.classList.toggle("is-stuck", window.scrollY > 8);
+        }
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        function setMenu(open) {
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.classList.toggle("open", open);
+          menu.inert = !open;
+        }
+
+        menuBtn.addEventListener("click", function () {
+          setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+        });
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenu(false);
+          });
+        });
+
+        function mark() {
+          var id = location.hash.replace("#", "");
+          document.querySelectorAll(".product-detail").forEach(function (card) {
+            card.classList.toggle("is-focus", card.id === id);
+          });
+          document.querySelectorAll(".jump a").forEach(function (link) {
+            var on = link.getAttribute("href") === "#" + id;
+            link.setAttribute("aria-current", on ? "true" : "false");
+          });
+        }
+        window.addEventListener("hashchange", mark);
+        mark();
+      })();
+    </script>
+  </body>
+</html>

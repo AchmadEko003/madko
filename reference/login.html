@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk — VELA</title>
+    <meta name="theme-color" content="#2669F7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,520;1,9..144,520&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="auth.js" defer></script>
+  </head>
+  <body class="gate">
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          VELA
+        </a>
+        <a class="btn btn-ghost press" href="register.html">Daftar</a>
+      </div>
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+    <main class="gate-main">
+      <section class="gate-card rise">
+        <p class="kicker"><b></b> Masuk</p>
+        <h1 class="display">Selamat datang kembali.</h1>
+        <p class="quiet">Satu akun untuk surat, berkas, kalender, dan sisanya.</p>
+        <p class="quiet" id="session-here" hidden></p>
+        <form class="form" id="login-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input id="login-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@studio.com" />
+          </label>
+          <label class="field">
+            <span>Kata sandi</span>
+            <span class="control">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Minimal 8 karakter" />
+              <button class="toggle-pass" type="button" data-toggle="login-password" aria-label="Tampilkan kata sandi">Lihat</button>
+            </span>
+          </label>
+          <label class="check">
+            <input name="remember" type="checkbox" checked />
+            Ingat saya di perangkat ini
+          </label>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn btn-ink press" type="submit">Masuk</button>
+        </form>
+        <p class="switch">Belum punya akun? <a href="register.html">Daftar gratis</a></p>
+        <p class="fine">Simulasi di browser ini. Belum akun sungguhan.</p>
+      </section>
+      <div class="swatch-col">
+        <div class="swatch" aria-hidden="true">
+          <div class="band band-cyan band-in">26D1F7</div>
+          <div class="band band-blue band-in">2669F7</div>
+          <div class="band band-violet band-in">4C26F7</div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
