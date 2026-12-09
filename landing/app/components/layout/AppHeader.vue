@@ -2,8 +2,10 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const { t } = useLanguage()
+const { apps } = useConstellation()
 const isCommandPaletteOpen = useState<boolean>('cmd_palette_open', () => false)
 const isMenuOpen = ref(false)
+const isMobileAppsOpen = ref(false)
 const isScrolled = ref(false)
 
 function onScroll() {
@@ -22,6 +24,7 @@ function toggleMenu() {
 
 function closeMenu() {
   isMenuOpen.value = false
+  isMobileAppsOpen.value = false
 }
 
 onMounted(() => {
@@ -51,9 +54,7 @@ onUnmounted(() => {
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-1 ml-4" aria-label="Utama">
-          <NuxtLink to="/products" class="inline-flex items-center min-h-[2.75rem] px-3 font-semibold text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white transition-colors">
-            {{ t('nav.products') }}
-          </NuxtLink>
+          <UiAppLauncher />
           <NuxtLink to="/#faq" class="inline-flex items-center min-h-[2.75rem] px-3 font-semibold text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white transition-colors">
             {{ t('nav.faq') }}
           </NuxtLink>
@@ -76,9 +77,6 @@ onUnmounted(() => {
             <span class="hidden sm:inline">{{ t('nav.search') }}</span>
             <kbd class="hidden md:inline-block px-1.5 py-0.5 rounded bg-paper dark:bg-ink-surface border border-line dark:border-ink-light text-[10px] text-muted dark:text-slate-400 font-bold font-mono">Ctrl+K</kbd>
           </button>
-
-          <!-- 9-dot Google-style Bento App Launcher -->
-          <UiAppLauncher />
 
           <!-- Language Switcher (ID / EN) - Desktop/Tablet -->
           <div class="hidden sm:block">
@@ -140,9 +138,58 @@ onUnmounted(() => {
         </svg>
         <span>{{ t('nav.searchFull') }}</span>
       </button>
-      <NuxtLink to="/products" @click="closeMenu" class="block py-2.5 px-3 font-semibold text-muted dark:text-slate-300 hover:text-ink dark:hover:text-white rounded-xl hover:bg-paper dark:hover:bg-ink-elevated">
-        {{ t('nav.products') }}
-      </NuxtLink>
+      <div>
+        <button
+          type="button"
+          @click="isMobileAppsOpen = !isMobileAppsOpen"
+          :aria-expanded="isMobileAppsOpen ? 'true' : 'false'"
+          class="flex items-center justify-between w-full py-2.5 px-3 font-semibold text-muted dark:text-slate-300 hover:text-ink dark:hover:text-white rounded-xl hover:bg-paper dark:hover:bg-ink-elevated text-left"
+        >
+          <span>{{ t('nav.products') }}</span>
+          <svg
+            class="w-4 h-4 transition-transform duration-150"
+            :class="isMobileAppsOpen ? 'rotate-180' : ''"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <div v-if="isMobileAppsOpen" class="mt-1 ml-3 pl-3 border-l border-line dark:border-ink-border space-y-1">
+          <template v-for="app in apps" :key="app.id">
+            <a
+              v-if="app.url"
+              :href="app.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click="closeMenu"
+              class="flex items-center justify-between py-2 px-2.5 rounded-xl text-sm font-semibold text-ink dark:text-white hover:bg-paper dark:hover:bg-ink-elevated"
+            >
+              <span>{{ app.name }}</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold uppercase">Live ↗</span>
+            </a>
+            <NuxtLink
+              v-else
+              :to="`/products#${app.id}`"
+              @click="closeMenu"
+              class="flex items-center justify-between py-2 px-2.5 rounded-xl text-sm font-semibold text-ink dark:text-white hover:bg-paper dark:hover:bg-ink-elevated"
+            >
+              <span>{{ app.name }}</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-violet/15 text-violet dark:text-violet-300 text-[10px] font-extrabold uppercase">Coming Soon</span>
+            </NuxtLink>
+          </template>
+          <NuxtLink
+            to="/products"
+            @click="closeMenu"
+            class="block py-2 px-2.5 rounded-xl text-xs font-bold text-blue dark:text-cyan hover:bg-paper dark:hover:bg-ink-elevated"
+          >
+            {{ t('launcher.catalogLink') }}
+          </NuxtLink>
+        </div>
+      </div>
       <NuxtLink to="/#faq" @click="closeMenu" class="block py-2.5 px-3 font-semibold text-muted dark:text-slate-300 hover:text-ink dark:hover:text-white rounded-xl hover:bg-paper dark:hover:bg-ink-elevated">
         {{ t('nav.faq') }}
       </NuxtLink>

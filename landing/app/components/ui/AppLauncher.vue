@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 
 const isOpen = ref(false)
 const launcherRef = ref<HTMLElement | null>(null)
+let closeTimer: ReturnType<typeof setTimeout> | null = null
 
 const { apps } = useConstellation()
 const { t } = useLanguage()
@@ -10,11 +11,32 @@ const { t } = useLanguage()
 const liveApps = computed(() => apps.filter((a) => a.isLive))
 const comingSoonApps = computed(() => apps.filter((a) => !a.isLive))
 
+function clearCloseTimer() {
+  if (closeTimer) {
+    clearTimeout(closeTimer)
+    closeTimer = null
+  }
+}
+
+function openHover() {
+  clearCloseTimer()
+  isOpen.value = true
+}
+
+function scheduleClose() {
+  clearCloseTimer()
+  closeTimer = setTimeout(() => {
+    isOpen.value = false
+  }, 150)
+}
+
 function toggle() {
+  clearCloseTimer()
   isOpen.value = !isOpen.value
 }
 
 function close() {
+  clearCloseTimer()
   isOpen.value = false
 }
 
@@ -36,52 +58,57 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearCloseTimer()
   window.removeEventListener('click', handleClickOutside)
   window.removeEventListener('keydown', handleKeydown)
 })
 </script>
 
 <template>
-  <div ref="launcherRef" class="relative">
-    <!-- 9-dot Launcher Button (Google/Proton Umbrella Style) -->
+  <div
+    ref="launcherRef"
+    class="relative"
+    @mouseenter="openHover"
+    @mouseleave="scheduleClose"
+  >
+    <!-- Apps / Products Nav Trigger -->
     <button
       type="button"
       @click.stop="toggle"
       :aria-expanded="isOpen ? 'true' : 'false'"
       :aria-label="t('launcher.aria')"
-      :title="t('launcher.aria')"
       :class="[
-        'w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer select-none active:scale-95',
+        'inline-flex items-center gap-1.5 min-h-[2.75rem] px-3 rounded-xl font-semibold transition-colors duration-150 cursor-pointer select-none',
         isOpen
-          ? 'bg-snow dark:bg-ink-elevated border border-line dark:border-ink-light shadow-sm text-blue dark:text-cyan'
-          : 'text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-ink-elevated/60',
+          ? 'text-ink dark:text-white bg-snow/80 dark:bg-ink-elevated/70'
+          : 'text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white',
       ]"
     >
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-        <circle cx="5" cy="5" r="2" />
-        <circle cx="12" cy="5" r="2" />
-        <circle cx="19" cy="5" r="2" />
-        <circle cx="5" cy="12" r="2" />
-        <circle cx="12" cy="12" r="2" />
-        <circle cx="19" cy="12" r="2" />
-        <circle cx="5" cy="19" r="2" />
-        <circle cx="12" cy="19" r="2" />
-        <circle cx="19" cy="19" r="2" />
+      <span>{{ t('nav.products') }}</span>
+      <svg
+        class="w-3.5 h-3.5 transition-transform duration-150"
+        :class="isOpen ? 'rotate-180' : ''"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <polyline points="6 9 12 15 18 9" />
       </svg>
     </button>
 
     <!-- App Launcher Bento Popover -->
     <Transition
-      enter-active-class="transition-[opacity,transform] duration-100 ease-out origin-top-right"
+      enter-active-class="transition-[opacity,transform] duration-100 ease-out origin-top-left"
       enter-from-class="opacity-0 -translate-y-1 scale-[0.97]"
       enter-to-class="opacity-100 translate-y-0 scale-100"
-      leave-active-class="transition-[opacity,transform] duration-75 ease-in origin-top-right"
+      leave-active-class="transition-[opacity,transform] duration-75 ease-in origin-top-left"
       leave-from-class="opacity-100 translate-y-0 scale-100"
       leave-to-class="opacity-0 -translate-y-1 scale-[0.97]"
     >
       <div
         v-if="isOpen"
-        class="fixed inset-x-3 top-[4.5rem] sm:inset-x-auto sm:absolute sm:right-0 sm:top-14 z-50 sm:w-96 bg-snow dark:bg-ink-surface border border-line dark:border-white/10 rounded-3xl p-5 shadow-2xl will-change-[transform,opacity]"
+        class="absolute left-0 top-full mt-2 z-50 w-96 bg-snow dark:bg-ink-surface border border-line dark:border-white/10 rounded-3xl p-5 shadow-2xl will-change-[transform,opacity]"
       >
         <div class="pb-3 mb-3 border-b border-line/60 dark:border-white/10">
           <h3 class="font-display font-bold text-lg text-ink dark:text-white">

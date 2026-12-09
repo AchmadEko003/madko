@@ -97,9 +97,57 @@ onUnmounted(() => {
   window.removeEventListener('hashchange', updateHash)
 })
 
+const seoTitle = () =>
+  currentLocale.value === 'en'
+    ? 'Products & Apps Catalog — MADKO'
+    : 'Katalog Aplikasi & Proyek — MADKO'
+
+const seoDesc = () =>
+  currentLocale.value === 'en'
+    ? 'Explore Madko apps and projects: MadTools for 100% local browser PDF & document tools (Live) and MadExtractor for smart archive extraction (Coming Soon).'
+    : 'Jelajahi aplikasi dan proyek dari Madko: MadTools untuk olah PDF & konversi dokumen 100% lokal di browser (Live) dan MadExtractor (Coming Soon).'
+
 useSeoMeta({
-  title: 'Detail produk — MADKO',
-  description: 'Penjelasan tiap aplikasi dan proyek dari Madko: MadTools (Live) dan MadExtractor (Coming Soon).',
+  title: seoTitle,
+  description: seoDesc,
+  ogTitle: seoTitle,
+  ogDescription: seoDesc,
+  ogUrl: 'https://madko.id/products',
+  ogLocale: () => (currentLocale.value === 'en' ? 'en_US' : 'id_ID'),
+  twitterTitle: seoTitle,
+  twitterDescription: seoDesc,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://madko.id/products' }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Katalog Aplikasi & Proyek — MADKO',
+        url: 'https://madko.id/products',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'MadTools',
+              url: 'https://tools.madko.id',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'MadExtractor',
+              url: 'https://madko.id/products#extractor',
+            },
+          ],
+        },
+      }),
+    },
+  ],
 })
 </script>
 

@@ -35,9 +35,29 @@ const privacyLink = computed(() => {
   return activeScopeId.value === 'general' ? '/privacy' : `/privacy?app=${activeScopeId.value}`
 })
 
+const seoTitle = () =>
+  currentLocale.value === 'en'
+    ? 'Terms of Service — MADKO'
+    : 'Ketentuan Layanan — MADKO'
+
+const seoDesc = () =>
+  currentLocale.value === 'en'
+    ? 'General Terms of Service for MADKO and per-app terms for MadTools (Live) and MadExtractor (Coming Soon).'
+    : 'Ketentuan Layanan umum Madko serta ketentuan khusus tiap aplikasi: MadTools (Live) dan MadExtractor (Coming Soon).'
+
 useSeoMeta({
-  title: 'Ketentuan Layanan — MADKO',
-  description: 'Ketentuan Layanan umum Madko serta ketentuan khusus tiap aplikasi: MadTools (Live) dan MadExtractor (Coming Soon).',
+  title: seoTitle,
+  description: seoDesc,
+  ogTitle: seoTitle,
+  ogDescription: seoDesc,
+  ogUrl: 'https://madko.id/terms',
+  ogLocale: () => (currentLocale.value === 'en' ? 'en_US' : 'id_ID'),
+  twitterTitle: seoTitle,
+  twitterDescription: seoDesc,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://madko.id/terms' }],
 })
 </script>
 
