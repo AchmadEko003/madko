@@ -104,21 +104,33 @@ export const TERMS_SCOPES: LegalScope[] = [
     badge: 'Coming Soon',
     band: 'violet',
     isLive: false,
-    lastUpdated: '9 Desember 2026 (Draf Awal)',
+    lastUpdated: '9 Desember 2026',
     summary:
-      'Draf ketentuan layanan untuk MadExtractor, aplikasi arsip dan ekstraksi file (Extract, Archive, Peek before extract, Partial extract, Auto delete after extract) yang sedang dalam tahap pengembangan.',
+      'Ketentuan layanan untuk MadExtractor, aplikasi file manager dan utilitas arsip offline Android yang mendukung ZIP, RAR, 7Z, dan TAR.GZ dengan fitur Extract, Archive, Peek before extract, Partial extract, Auto delete after extract, serta manajemen file.',
     sections: [
       {
-        heading: '1. Status Pratinjau',
-        body: 'MadExtractor saat ini berstatus Coming Soon. Ketentuan final akan diperbarui dan berlaku penuh saat aplikasi resmi diluncurkan.',
+        heading: '1. Ruang Lingkup & Status Aplikasi',
+        body: 'MadExtractor adalah aplikasi Android untuk manajemen file dan pengelolaan arsip secara offline. Ketentuan ini dapat diperbarui menyesuaikan pembaruan fitur atau rilis di Google Play.',
       },
       {
         heading: '2. Kendali Penuh atas Arsip & File',
-        body: 'Seluruh file yang kamu arsipkan atau ekstrak (termasuk saat menggunakan partial extract maupun peek before extract) sepenuhnya tetap menjadi milikmu.',
+        body: 'Seluruh operasi penelusuran folder, ekstraksi, kompresi, pindah (move), salin (copy), ubah nama (rename), pemulihan dari Trash, maupun analisis penyimpanan berjalan 100% secara lokal di perangkatmu. Semua file tetap sepenuhnya menjadi milik dan tanggung jawabmu.',
       },
       {
-        heading: '3. Auto Delete After Extract',
-        body: 'Jika kamu mengaktifkan fitur Auto delete after extract, file arsip sumber akan dihapus secara otomatis setelah proses ekstraksi selesai. Pastikan kamu memang tidak lagi membutuhkan salinan arsip aslinya.',
+        heading: '3. Auto Delete After Extract & Hapus File',
+        body: 'Jika kamu mengaktifkan fitur Auto delete after extract, file arsip sumber akan dihapus secara otomatis setelah proses ekstraksi selesai. Pastikan kamu sudah memeriksa hasil ekstraksi atau memiliki salinan cadangan sebelum menghapus file secara permanen.',
+      },
+      {
+        heading: '4. Izin Penyimpanan Perangkat',
+        body: 'MadExtractor memerlukan izin akses penyimpanan perangkat (termasuk All Files Access pada Android) semata-mata untuk menjalankan fungsi inti file manager dan ekstraksi arsip di direktori pilihanmu.',
+      },
+      {
+        heading: '5. Pembelian Dalam Aplikasi (In-App Purchases)',
+        body: 'MadExtractor menyediakan peningkatan opsional ke fitur Pro maupun paket dukungan yang diproses melalui Google Play Billing sesuai syarat dan ketentuan Google Play.',
+      },
+      {
+        heading: '6. Kontak',
+        body: 'Untuk pertanyaan terkait ketentuan layanan MadExtractor, silakan hubungi kami melalui email di madkostudio@gmail.com.',
       },
     ],
   },
@@ -203,21 +215,41 @@ export const PRIVACY_SCOPES: LegalScope[] = [
     badge: 'Coming Soon',
     band: 'violet',
     isLive: false,
-    lastUpdated: '9 Desember 2026 (Draf Awal)',
+    lastUpdated: '9 Desember 2026',
     summary:
-      'Draf kebijakan privasi untuk MadExtractor. Kami merancang fitur Extract, Archive, Peek before extract, Partial extract, dan Auto delete after extract dengan standar privasi yang ketat.',
+      'Kebijakan privasi untuk MadExtractor: aplikasi file manager dan utilitas arsip offline Android tanpa iklan, tanpa analitik, dan tanpa pengumpulan file maupun metadata ke server luar.',
     sections: [
       {
-        heading: '1. Komitmen Minim Data',
-        body: 'MadExtractor dirancang agar hanya memproses file arsip yang kamu pilih, tanpa menyimpan atau mengindeks isi arsip pengguna di server kami.',
+        heading: '1. Pemrosesan File 100% Lokal (Offline)',
+        body: 'MadExtractor adalah file manager dan utilitas arsip offline (ZIP, RAR, 7Z, TAR.GZ). Seluruh aktivitas menelusuri folder, ekstraksi, kompresi, pindah, salin, ubah nama, Trash, pendeteksi duplikat, dan analisis penyimpanan berjalan 100% secara lokal di perangkatmu.',
+        points: [
+          'Kami tidak mengumpulkan, mengunggah, menyimpan, atau membagikan file, folder, maupun metadata file milikmu ke server eksternal mana pun.',
+          'Aplikasi ini tidak menyertakan SDK iklan maupun SDK pelacakan analitik.',
+        ],
       },
       {
-        heading: '2. Pembersihan Otomatis',
-        body: 'Dengan fitur Auto delete after extract, file arsip sumber langsung dibersihkan begitu proses ekstraksi selesai sehingga tidak menumpuk atau tertinggal.',
+        heading: '2. Izin Penyimpanan yang Digunakan',
+        body: 'Izin penyimpanan hanya digunakan untuk fungsi inti aplikasi atas perintahmu sendiri:',
+        points: [
+          'Akses Penyimpanan Penuh (All Files Access): dibutuhkan untuk menelusuri folder bebas (seperti Download, Documents, dan folder kustom), mengekstrak arsip multi-folder (termasuk RAR/7Z) secara langsung, serta mengelola file lintas direktori.',
+          'Izin Baca/Tulis Penyimpanan: digunakan untuk kompatibilitas akses dan penyimpanan berkas pada versi Android yang lebih lama.',
+        ],
       },
       {
-        heading: '3. Pembaruan Sebelum Rilis',
-        body: 'Detail teknis lengkap mengenai pemrosesan file di MadExtractor akan diperbarui secara transparan saat aplikasi resmi meluncur.',
+        heading: '3. Pembelian Dalam Aplikasi & Keamanan Data',
+        body: 'MadExtractor menggunakan Google Play Billing untuk memproses peningkatan opsional ke fitur Pro maupun paket dukungan.',
+        points: [
+          'Data riwayat pembelian (Purchase history) diproses oleh Google Play Billing dengan enkripsi dalam transmisi semata-mata untuk memverifikasi status Pro dan tidak dibagikan ke pihak lain.',
+          'Transaksi pembayaran dan catatan pembelian dikelola oleh Google Play sesuai Kebijakan Privasi Google. Madko tidak menerima atau menyimpan nomor kartu kredit maupun detail rekening bank milikmu.',
+        ],
+      },
+      {
+        heading: '4. Layanan Pihak Ketiga',
+        body: 'Layanan pihak ketiga yang digunakan hanyalah Google Play Services / Google Play Billing untuk distribusi aplikasi dan verifikasi pembelian dalam aplikasi.',
+      },
+      {
+        heading: '5. Kontak Privasi',
+        body: 'Jika kamu memiliki pertanyaan mengenai Kebijakan Privasi MadExtractor, hubungi kami melalui email di madkostudio@gmail.com atau kunjungi https://madko.id.',
       },
     ],
   },
@@ -307,21 +339,33 @@ export const TERMS_SCOPES_EN: LegalScope[] = [
     badge: 'Coming Soon',
     band: 'violet',
     isLive: false,
-    lastUpdated: 'December 9, 2026 (Initial Draft)',
+    lastUpdated: 'December 9, 2026',
     summary:
-      'Draft terms of service for MadExtractor, an archive and file extraction app (Extract, Archive, Peek before extract, Partial extract, Auto delete after extract) currently in development.',
+      'Terms of service for MadExtractor, an offline Android file manager and archive utility supporting ZIP, RAR, 7Z, and TAR.GZ with Extract, Archive, Peek before extract, Partial extract, Auto delete after extract, and file management.',
     sections: [
       {
-        heading: '1. Preview Status',
-        body: 'MadExtractor is currently marked as Coming Soon. Final terms will be updated and take full effect upon official launch.',
+        heading: '1. Scope & App Status',
+        body: 'MadExtractor is an Android app for offline file management and archive handling. These terms may be updated as features evolve or upon Google Play releases.',
       },
       {
         heading: '2. Full Control Over Archives & Files',
-        body: 'All files you archive or extract (including when using partial extract or peek before extract) remain entirely yours.',
+        body: 'All directory browsing, extraction, compression, moving, copying, renaming, Trash recovery, and storage analysis happen 100% locally on your device. All files remain entirely yours and under your responsibility.',
       },
       {
-        heading: '3. Auto Delete After Extract',
-        body: 'If you enable Auto delete after extract, the source archive file will be deleted automatically once extraction completes. Make sure you no longer need the original archive copy.',
+        heading: '3. Auto Delete After Extract & File Deletion',
+        body: 'If you enable Auto delete after extract, the source archive file will be deleted automatically once extraction completes. Make sure you have verified the extracted output or kept backups before permanently deleting files.',
+      },
+      {
+        heading: '4. Device Storage Permissions',
+        body: 'MadExtractor requires device storage permissions (including All Files Access on Android) strictly to perform core file manager and archive extraction features in directories you choose.',
+      },
+      {
+        heading: '5. In-App Purchases',
+        body: 'MadExtractor offers optional Pro upgrades and support passes processed through Google Play Billing in accordance with Google Play terms.',
+      },
+      {
+        heading: '6. Contact',
+        body: 'For questions regarding MadExtractor terms of service, please contact us by email at madkostudio@gmail.com.',
       },
     ],
   },
@@ -406,21 +450,41 @@ export const PRIVACY_SCOPES_EN: LegalScope[] = [
     badge: 'Coming Soon',
     band: 'violet',
     isLive: false,
-    lastUpdated: 'December 9, 2026 (Initial Draft)',
+    lastUpdated: 'December 9, 2026',
     summary:
-      'Draft privacy policy for MadExtractor. We are designing Extract, Archive, Peek before extract, Partial extract, and Auto delete after extract with strict privacy standards.',
+      'Privacy policy for MadExtractor: an offline Android file manager and archive utility with no ads, no analytics, and zero file or metadata uploads to external servers.',
     sections: [
       {
-        heading: '1. Minimal Data Commitment',
-        body: 'MadExtractor is designed to process only the archive files you select, without storing or indexing user archive contents on our servers.',
+        heading: '1. 100% Local (Offline) File Processing',
+        body: 'MadExtractor is an offline file manager and archive utility (ZIP, RAR, 7Z, TAR.GZ). All folder browsing, extraction, compression, moving, copying, renaming, Trash, duplicate detection, and storage analysis happen 100% locally on your device.',
+        points: [
+          'We do not collect, upload, store, or share your files, folders, or file metadata on any external server.',
+          'The app contains no advertising SDKs and no analytics tracking SDKs.',
+        ],
       },
       {
-        heading: '2. Automatic Cleanup',
-        body: 'With Auto delete after extract, source archive files are cleaned up immediately once extraction finishes so nothing piles up or gets left behind.',
+        heading: '2. Storage Permissions Used',
+        body: 'Storage permissions are used strictly for core functionality at your direction:',
+        points: [
+          'All Files Access: required to browse arbitrary directories (such as Download, Documents, and custom folders), natively extract multi-file/multi-volume archives (such as RAR/7Z), and manage files across shared storage.',
+          'Storage Read/Write Access: used for storage compatibility on older Android versions.',
+        ],
       },
       {
-        heading: '3. Pre-Release Updates',
-        body: 'Full technical details on how MadExtractor processes files will be updated transparently when the app officially launches.',
+        heading: '3. In-App Purchases & Data Safety',
+        body: 'MadExtractor uses Google Play Billing to process optional Pro upgrades and support passes.',
+        points: [
+          'Purchase history is processed by Google Play Billing with encryption in transit solely for app functionality (verifying Pro status) and is not shared with other parties.',
+          'Payment transactions and purchase records are handled securely by Google Play in accordance with Google’s Privacy Policy. Madko never receives or stores your credit card or banking details.',
+        ],
+      },
+      {
+        heading: '4. Third-Party Services',
+        body: 'The only third-party service used is Google Play Services / Google Play Billing for app distribution and in-app purchase verification.',
+      },
+      {
+        heading: '5. Privacy Contact',
+        body: 'If you have any questions about this Privacy Policy for MadExtractor, contact us by email at madkostudio@gmail.com or visit https://madko.id.',
       },
     ],
   },
