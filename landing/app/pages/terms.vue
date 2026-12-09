@@ -173,7 +173,13 @@ useHead({
               {{ sec.heading }}
             </h3>
             <p class="text-sm sm:text-base text-muted dark:text-slate-300 leading-relaxed">
-              {{ sec.body }}
+              <template v-for="(part, pIdx) in sec.body.split('madkostudio@gmail.com')" :key="pIdx">
+                <a
+                  v-if="pIdx > 0"
+                  href="mailto:madkostudio@gmail.com"
+                  class="inline-flex items-center px-2 py-0.5 rounded-md bg-blue/10 dark:bg-blue/20 text-blue dark:text-cyan font-bold hover:underline"
+                >madkostudio@gmail.com</a>{{ part }}
+              </template>
             </p>
             <ul v-if="sec.points?.length" class="space-y-2 pt-1">
               <li

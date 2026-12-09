@@ -52,8 +52,20 @@ export const TERMS_SCOPES: LegalScope[] = [
         body: 'Layanan disediakan sebagaimana adanya ("as is"). Kami berusaha menjaga aplikasi berjalan stabil dan cepat, namun tidak menjamin bebas gangguan jaringan atau keterbatasan memori perangkat pengguna.',
       },
       {
-        heading: '5. Pembaruan Ketentuan',
+        heading: '5. Batasan Tanggung Jawab',
+        body: 'Sejauh diizinkan oleh hukum yang berlaku, Madko tidak bertanggung jawab atas kerugian tidak langsung, insidental, maupun kehilangan data atau berkas yang timbul dari penggunaan layanan, kesalahan pemakaian, atau kendala pada perangkat pengguna.',
+      },
+      {
+        heading: '6. Tautan & Layanan Pihak Ketiga',
+        body: 'Beberapa halaman atau aplikasi Madko dapat memuat tautan ke situs atau layanan pihak ketiga. Madko tidak mengendalikan isi, ketersediaan, maupun kebijakan dari layanan pihak ketiga tersebut.',
+      },
+      {
+        heading: '7. Pembaruan Ketentuan',
         body: 'Ketentuan ini dapat diperbarui sewaktu-waktu seiring bertambahnya aplikasi baru di ekosistem Madko. Tanggal pembaruan terbaru selalu dicantumkan di bagian atas halaman ini.',
+      },
+      {
+        heading: '8. Kontak',
+        body: 'Jika kamu memiliki pertanyaan mengenai ketentuan ini, laporan bug, atau masukan terkait layanan Madko, silakan hubungi kami melalui email di madkostudio@gmail.com.',
       },
     ],
   },
@@ -137,6 +149,22 @@ export const PRIVACY_SCOPES: LegalScope[] = [
       {
         heading: '3. Tautan ke Aplikasi & Layanan Madko',
         body: 'Setiap aplikasi atau proyek di ruang Madko (seperti tools.madko.id) memiliki bagian Kebijakan Privasi masing-masing agar kamu tahu persis bagaimana datamu ditangani.',
+      },
+      {
+        heading: '4. Data Teknis Infrastruktur & Pihak Ketiga',
+        body: 'Seperti situs web pada umumnya, infrastruktur hosting, CDN, serta penyedia aset eksternal (seperti Google Fonts) dapat menerima data teknis standar seperti alamat IP, jenis peramban (User-Agent), dan waktu akses semata-mata untuk keamanan, keandalan, dan pengiriman halaman.',
+      },
+      {
+        heading: '5. Hak Pengguna atas Data',
+        body: 'Jika di masa mendatang kamu memberikan data pribadi (misalnya saat menghubungi kami via email atau menggunakan fitur akun tertentu), kamu berhak meminta akses, perbaikan, maupun penghapusan data tersebut.',
+      },
+      {
+        heading: '6. Pembaruan Kebijakan Privasi',
+        body: 'Kebijakan privasi ini dapat diperbarui sewaktu-waktu mengikuti perkembangan layanan Madko. Tanggal pembaruan terbaru selalu ditampilkan di bagian atas dokumen ini.',
+      },
+      {
+        heading: '7. Kontak Privasi',
+        body: 'Untuk pertanyaan seputar privasi atau permintaan terkait data, kamu dapat menghubungi kami melalui email di madkostudio@gmail.com.',
       },
     ],
   },
@@ -227,8 +255,20 @@ export const TERMS_SCOPES_EN: LegalScope[] = [
         body: 'Services are provided "as is". We strive to keep the apps fast and reliable, though we cannot guarantee uninterrupted network access or accommodate device memory limitations.',
       },
       {
-        heading: '5. Updates to Terms',
+        heading: '5. Limitation of Liability',
+        body: 'To the extent permitted by applicable law, Madko is not liable for any indirect or incidental damages, or loss of data or files arising from the use of our services, user error, or issues on the user’s device.',
+      },
+      {
+        heading: '6. Third-Party Links & Services',
+        body: 'Some Madko pages or apps may contain links to third-party websites or services. Madko does not control the content, availability, or policies of those third-party services.',
+      },
+      {
+        heading: '7. Updates to Terms',
         body: 'These terms may be updated from time to time as new apps join the Madko ecosystem. The latest update date is always listed at the top of this page.',
+      },
+      {
+        heading: '8. Contact',
+        body: 'If you have any questions about these terms, bug reports, or feedback regarding Madko services, please contact us by email at madkostudio@gmail.com.',
       },
     ],
   },
@@ -312,6 +352,22 @@ export const PRIVACY_SCOPES_EN: LegalScope[] = [
       {
         heading: '3. Links to Madko Apps & Services',
         body: 'Each app or project in the Madko space (such as tools.madko.id) has its own Privacy Policy section so you know exactly how your data is handled.',
+      },
+      {
+        heading: '4. Infrastructure & Third-Party Technical Data',
+        body: 'Like most websites, our hosting infrastructure, CDN, and external asset providers (such as Google Fonts) may receive standard technical data such as IP address, browser type (User-Agent), and access time strictly for security, reliability, and page delivery.',
+      },
+      {
+        heading: '5. Your Data Rights',
+        body: 'If you provide personal data in the future (for example when contacting us by email or using certain account features), you have the right to request access to, correction of, or deletion of that data.',
+      },
+      {
+        heading: '6. Privacy Policy Updates',
+        body: 'This privacy policy may be updated from time to time as Madko services evolve. The latest update date is always displayed at the top of this document.',
+      },
+      {
+        heading: '7. Privacy Contact',
+        body: 'For privacy-related questions or data requests, you can reach us by email at madkostudio@gmail.com.',
       },
     ],
   },
